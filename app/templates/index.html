@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Universal Scraper</title>
+</head>
+<body>
+  <h2>Website Scraper</h2>
+  <input id="url" size="50" placeholder="Enter URL">
+  <button onclick="scrape()">Scrape</button>
+  <pre id="out"></pre>
+
+  <script>
+    async function scrape(){
+      const url = document.getElementById("url").value;
+      const res = await fetch("/scrape", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({url})
+      });
+      document.getElementById("out").textContent =
+        JSON.stringify(await res.json(), null, 2);
+    }
+  </script>
+</body>
+</html>
